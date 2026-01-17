@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Estates | Hunian Mewah Impian</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Font: Plus Jakarta Sans & Playfair Display (untuk sentuhan luxury) -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        dark: '#050505',
+                        charcoal: '#121212',
+                        gold: '#D4AF37',
+                        goldLight: '#F3E5AB',
+                        emerald: '#064e3b',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="antialiased selection:bg-[#D4AF37] selection:text-black">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 top-0 nav-glass py-5 px-6 lg:px-12 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" onclick="switchPage('home')" class="flex items-center gap-3 group">
+                <div
+                    class="w-10 h-10 border border-[#D4AF37]/30 flex items-center justify-center rotate-45 group-hover:rotate-0 transition-transform duration-500">
+                    <div
+                        class="w-6 h-6 bg-[#D4AF37] -rotate-45 group-hover:rotate-0 transition-transform duration-500 flex items-center justify-center text-black font-serif font-bold">
+                        L</div>
+                </div>
+                <span class="text-xl font-serif tracking-widest text-white uppercase">Lumina<span
+                        class="text-[#D4AF37]">.</span></span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-1">
+                <button onclick="switchPage('home')"
+                    class="nav-link px-5 py-2 text-sm text-gray-400 hover:text-[#D4AF37] transition-colors uppercase tracking-wider relative group">
+                    Beranda
+                    <span
+                        class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[1px] bg-[#D4AF37] group-hover:w-1/2 transition-all duration-300"></span>
+                </button>
+                <button onclick="switchPage('properties')"
+                    class="nav-link px-5 py-2 text-sm text-gray-400 hover:text-[#D4AF37] transition-colors uppercase tracking-wider relative group">
+                    Properti
+                    <span
+                        class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[1px] bg-[#D4AF37] group-hover:w-1/2 transition-all duration-300"></span>
+                </button>
+                <button onclick="switchPage('contact')"
+                    class="nav-link px-5 py-2 text-sm text-gray-400 hover:text-[#D4AF37] transition-colors uppercase tracking-wider relative group">
+                    Kontak
+                    <span
+                        class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[1px] bg-[#D4AF37] group-hover:w-1/2 transition-all duration-300"></span>
+                </button>
+            </div>
+
+            <!-- CTA Button -->
+            <div class="hidden md:block">
+                <button onclick="switchPage('contact')"
+                    class="px-6 py-2.5 bg-[#D4AF37] text-black font-semibold text-sm hover:bg-[#F3E5AB] transition-all tracking-wide uppercase">
+                    Jual Properti
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-[#D4AF37]" id="mobile-menu-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div class="md:hidden absolute top-full left-0 w-full bg-[#050505] border-b border-[#D4AF37]/20 p-6 transform -translate-y-full transition-transform duration-300 opacity-0 pointer-events-none"
+            id="mobile-menu">
+            <div class="flex flex-col gap-4 text-center">
+                <button onclick="switchPage('home')" class="text-gray-300 hover:text-[#D4AF37] py-2">Beranda</button>
+                <button onclick="switchPage('properties')"
+                    class="text-gray-300 hover:text-[#D4AF37] py-2">Properti</button>
+                <button onclick="switchPage('contact')" class="text-gray-300 hover:text-[#D4AF37] py-2">Kontak</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= PAGE 1: BERANDA (HOME) ================= -->
+    <div id="home" class="page-section active">
+        <!-- Hero Section -->
+        <main class="relative px-6 lg:px-12 max-w-7xl mx-auto min-h-[85vh] flex flex-col justify-center">
+            <!-- Background Image Effect -->
+            <div class="absolute top-0 right-0 w-full lg:w-2/3 h-full z-[-1] opacity-30">
+                <img src="https://images.unsplash.com/photo-1600596542815-e328d4de4bf7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
+                    class="w-full h-full object-cover mask-image-b"
+                    style="mask-image: linear-gradient(to left, black, transparent);" alt="Luxury Home">
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="space-y-8 pt-20 lg:pt-0 flex flex-col items-center text-center">
+                    <div
+                        class="home-anim inline-block px-3 py-1 border border-[#D4AF37]/50 rounded-none bg-[#D4AF37]/10">
+                        <span class="text-xs font-serif text-[#D4AF37] tracking-[0.2em] uppercase">Real Estate Premium
+                            Indonesia</span>
+                    </div>
+
+                    <h1 class="home-anim text-5xl lg:text-7xl font-serif leading-[1.1]">
+                        Temukan <span class="italic text-gradient-gold">Keagungan</span><br>
+                        Dalam Setiap Sudut.
+                    </h1>
+
+                    <p class="home-anim text-lg text-gray-400 max-w-lg leading-relaxed font-light mx-auto">
+                        Kurasi eksklusif properti mewah di lokasi paling prestisius. Kami menghubungkan Anda dengan gaya
+                        hidup yang tak tertandingi.
+                    </p>
+
+                    <div class="home-anim flex flex-col sm:flex-row gap-5 pt-4 w-full sm:w-auto justify-center">
+                        <button onclick="switchPage('properties')"
+                            class="px-8 py-4 bg-[#D4AF37] text-black font-semibold hover:bg-white transition-all uppercase tracking-widest text-sm">
+                            Lihat Koleksi
+                        </button>
+                        <button onclick="switchPage('contact')"
+                            class="px-8 py-4 border border-white/20 text-white hover:bg-white/5 transition-all uppercase tracking-widest text-sm flex items-center justify-center gap-2 group">
+                            Hubungi Agen
+                            <span class="group-hover:translate-x-1 transition-transform">→</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="home-anim pt-10 border-t border-white/10 flex gap-12 justify-center">
+                        <div>
+                            <div class="text-3xl font-serif text-white">150+</div>
+                            <div class="text-xs text-gray-500 uppercase tracking-wider mt-1">Properti Eksklusif</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-serif text-white">IDR 2T+</div>
+                            <div class="text-xs text-gray-500 uppercase tracking-wider mt-1">Nilai Transaksi</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Featured Card -->
+                <div class="hidden lg:block relative home-visual perspective-1000">
+                    <div
+                        class="relative w-80 ml-auto aspect-[3/4] bg-white/5 backdrop-blur-sm border border-white/10 p-2 transform rotate-y-[-10deg] rotate-x-[5deg] hover:rotate-0 transition-all duration-700 shadow-2xl">
+                        <div class="h-full w-full relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                class="h-full w-full object-cover transform hover:scale-110 transition-transform duration-700">
+                            <div
+                                class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/90 to-transparent p-6">
+                                <p class="text-[#D4AF37] text-xs uppercase tracking-widest mb-1">Featured</p>
+                                <h3 class="text-xl font-serif text-white">Villa Paradiso</h3>
+                                <p class="text-white/70 text-sm">Pondok Indah, Jakarta</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Why Us Section (Layanan) -->
+        <section class="py-24 bg-[#080808] border-t border-white/5 section-reveal">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12 text-center">
+                <h2 class="text-3xl lg:text-4xl font-serif mb-16"><span class="italic text-[#D4AF37]">Layanan</span>
+                    Kelas Dunia</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="p-8 border border-white/5 hover:border-[#D4AF37]/30 transition-colors group">
+                        <div
+                            class="text-[#D4AF37] text-4xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                            ✦</div>
+                        <h3 class="text-xl font-serif mb-3">Akses Eksklusif</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Mendapatkan akses ke properti *off-market* yang
+                            tidak dipublikasikan secara umum.</p>
+                    </div>
+                    <div class="p-8 border border-white/5 hover:border-[#D4AF37]/30 transition-colors group">
+                        <div
+                            class="text-[#D4AF37] text-4xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                            ⟡</div>
+                        <h3 class="text-xl font-serif mb-3">Legalitas Terjamin</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Tim hukum kami memastikan setiap transaksi aman
+                            dan sesuai regulasi Indonesia.</p>
+                    </div>
+                    <div class="p-8 border border-white/5 hover:border-[#D4AF37]/30 transition-colors group">
+                        <div
+                            class="text-[#D4AF37] text-4xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                            ♛</div>
+                        <h3 class="text-xl font-serif mb-3">Concierge Service</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Layanan purna jual lengkap, mulai dari desain
+                            interior hingga manajemen properti.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION 1: Featured Locations (Destinasi) -->
+        <section class="py-24 bg-[#050505] section-reveal">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                <div class="flex justify-between items-end mb-12">
+                    <div>
+                        <span class="text-[#D4AF37] uppercase tracking-widest text-sm mb-2 block">Destinasi</span>
+                        <h2 class="text-3xl lg:text-4xl font-serif">Lokasi <span
+                                class="italic text-white">Prestisius</span></h2>
+                    </div>
+                    <button onclick="switchPage('properties')"
+                        class="hidden md:block text-[#D4AF37] uppercase tracking-widest text-xs hover:text-white transition-colors">
+                        Lihat Semua Lokasi →
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Location 1 -->
+                    <div class="group relative aspect-[3/4] overflow-hidden cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <h3
+                                class="text-2xl font-serif text-white mb-1 group-hover:text-[#D4AF37] transition-colors">
+                                Menteng</h3>
+                            <p class="text-gray-400 text-xs uppercase tracking-wider">Jakarta Pusat</p>
+                        </div>
+                    </div>
+                    <!-- Location 2 -->
+                    <div class="group relative aspect-[3/4] overflow-hidden cursor-pointer md:translate-y-12">
+                        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <h3
+                                class="text-2xl font-serif text-white mb-1 group-hover:text-[#D4AF37] transition-colors">
+                                Uluwatu</h3>
+                            <p class="text-gray-400 text-xs uppercase tracking-wider">Bali</p>
+                        </div>
+                    </div>
+                    <!-- Location 3 -->
+                    <div class="group relative aspect-[3/4] overflow-hidden cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <h3
+                                class="text-2xl font-serif text-white mb-1 group-hover:text-[#D4AF37] transition-colors">
+                                Pondok Indah</h3>
+                            <p class="text-gray-400 text-xs uppercase tracking-wider">Jakarta Selatan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- ADDED SECTION 1: Testimonials / Client Stories -->
+        <section class="py-24 relative overflow-hidden section-reveal">
+            <!-- Background Decor -->
+            <div class="absolute top-0 left-0 w-full h-full bg-[#050505] z-[-1]"></div>
+            <div
+                class="absolute right-0 top-1/4 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-[100px] pointer-events-none">
+            </div>
+
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                <div class="mb-16">
+                    <span class="text-[#D4AF37] uppercase tracking-widest text-sm mb-2 block">Testimoni</span>
+                    <h2 class="text-3xl lg:text-4xl font-serif">Dipercaya oleh <span
+                            class="italic text-white">Elite</span></h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Review 1 -->
+                    <div class="glass-panel p-8 md:p-10 relative group hover:bg-white/5 transition-colors">
+                        <div class="text-[#D4AF37] text-6xl font-serif opacity-30 absolute top-4 left-6">"</div>
+                        <p class="text-gray-300 italic mb-6 relative z-10 font-light leading-relaxed">
+                            "Lumina Estates menemukan villa yang tidak terdaftar di pasar manapun. Privasi dan
+                            profesionalisme mereka luar biasa. Transaksi properti paling mulus yang pernah saya alami."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full overflow-hidden border border-[#D4AF37]/30">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <div class="text-white font-serif">Alexander T.</div>
+                                <div class="text-xs text-gray-500 uppercase tracking-widest">CEO, Tech Venture</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 2 -->
+                    <div class="glass-panel p-8 md:p-10 relative group hover:bg-white/5 transition-colors">
+                        <div class="text-[#D4AF37] text-6xl font-serif opacity-30 absolute top-4 left-6">"</div>
+                        <p class="text-gray-300 italic mb-6 relative z-10 font-light leading-relaxed">
+                            "Tim Lumina mengerti bahwa saya tidak hanya mencari rumah, tapi sebuah karya seni. Koleksi
+                            properti mereka benar-benar dikurasi dengan standar tertinggi."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full overflow-hidden border border-[#D4AF37]/30">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <div class="text-white font-serif">Sarah W.</div>
+                                <div class="text-xs text-gray-500 uppercase tracking-widest">Kolektor Seni</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION 3: Awards (Pengakuan) -->
+        <section class="py-16 border-y border-white/5 bg-[#020202] section-reveal">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                <div
+                    class="grid grid-cols-2 md:grid-cols-4 gap-8 items-center text-center opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                    <div class="group">
+                        <h4 class="text-4xl font-serif text-white group-hover:text-[#D4AF37]">Forbes</h4>
+                        <p class="text-[10px] uppercase tracking-widest mt-1">Best Luxury Brokerage 2023</p>
+                    </div>
+                    <div class="group">
+                        <h4 class="text-4xl font-serif text-white group-hover:text-[#D4AF37]">ArchDaily</h4>
+                        <p class="text-[10px] uppercase tracking-widest mt-1">Design Excellence Award</p>
+                    </div>
+                    <div class="group">
+                        <h4 class="text-4xl font-serif text-white group-hover:text-[#D4AF37]">Tatler</h4>
+                        <p class="text-[10px] uppercase tracking-widest mt-1">Indonesia's Finest 2024</p>
+                    </div>
+                    <div class="group">
+                        <h4 class="text-4xl font-serif text-white group-hover:text-[#D4AF37]">Prestige</h4>
+                        <p class="text-[10px] uppercase tracking-widest mt-1">Top Tier Agency</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION 4: Team (Tim Eksekutif) -->
+        <section class="py-24 section-reveal">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                    <div>
+                        <span class="text-[#D4AF37] uppercase tracking-widest text-sm mb-2 block">Executive Team</span>
+                        <h2 class="text-3xl lg:text-4xl font-serif">Pakar <span
+                                class="italic text-[#D4AF37]">Properti</span></h2>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Member 1 -->
+                    <div class="group relative overflow-hidden">
+                        <div
+                            class="aspect-[3/4] overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="mt-6">
+                            <h3 class="text-xl font-serif text-white">James Sterling</h3>
+                            <p class="text-[#D4AF37] text-xs uppercase tracking-widest mt-1">Founder & CEO</p>
+                        </div>
+                    </div>
+                    <!-- Member 2 -->
+                    <div class="group relative overflow-hidden md:mt-12">
+                        <div
+                            class="aspect-[3/4] overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="mt-6">
+                            <h3 class="text-xl font-serif text-white">Eleanor Rigby</h3>
+                            <p class="text-[#D4AF37] text-xs uppercase tracking-widest mt-1">Senior Broker</p>
+                        </div>
+                    </div>
+                    <!-- Member 3 -->
+                    <div class="group relative overflow-hidden">
+                        <div
+                            class="aspect-[3/4] overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="mt-6">
+                            <h3 class="text-xl font-serif text-white">Adrian Hartanto</h3>
+                            <p class="text-[#D4AF37] text-xs uppercase tracking-widest mt-1">Legal Consultant</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADDED SECTION 2: Process Journey -->
+        <section class="py-24 border-t border-white/5 bg-[#020202] section-reveal">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                <div class="text-center mb-20">
+                    <h2 class="text-3xl lg:text-4xl font-serif">Perjalanan <span
+                            class="text-[#D4AF37] italic">Kepemilikan</span></h2>
+                </div>
+
+                <div class="relative">
+                    <!-- Connecting Line (Desktop) -->
+                    <div
+                        class="hidden md:block absolute top-10 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/30 to-transparent z-0">
+                    </div>
+
+                    <div class="grid md:grid-cols-4 gap-8 relative z-10">
+                        <!-- Step 1 -->
+                        <div class="text-center group">
+                            <div
+                                class="w-20 h-20 mx-auto bg-[#050505] border border-[#D4AF37]/30 rounded-full flex items-center justify-center text-[#D4AF37] font-serif text-2xl mb-6 group-hover:bg-[#D4AF37] group-hover:text-black transition-colors duration-500 relative z-10 shadow-[0_0_20px_rgba(212,175,55,0.1)]">
+                                1</div>
+                            <h3 class="text-lg font-serif text-white mb-2">Konsultasi</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed">Memahami preferensi gaya hidup dan
+                                kebutuhan investasi Anda secara mendalam.</p>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="text-center group">
+                            <div
+                                class="w-20 h-20 mx-auto bg-[#050505] border border-[#D4AF37]/30 rounded-full flex items-center justify-center text-[#D4AF37] font-serif text-2xl mb-6 group-hover:bg-[#D4AF37] group-hover:text-black transition-colors duration-500 relative z-10 shadow-[0_0_20px_rgba(212,175,55,0.1)]">
+                                2</div>
+                            <h3 class="text-lg font-serif text-white mb-2">Kurasi</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed">Menyajikan pilihan properti eksklusif yang
+                                dikurasi khusus sesuai kriteria Anda.</p>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="text-center group">
+                            <div
+                                class="w-20 h-20 mx-auto bg-[#050505] border border-[#D4AF37]/30 rounded-full flex items-center justify-center text-[#D4AF37] font-serif text-2xl mb-6 group-hover:bg-[#D4AF37] group-hover:text-black transition-colors duration-500 relative z-10 shadow-[0_0_20px_rgba(212,175,55,0.1)]">
+                                3</div>
+                            <h3 class="text-lg font-serif text-white mb-2">Private Viewing</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed">Tur privat ke lokasi properti dengan
+                                kenyamanan VIP dan pendampingan ahli.</p>
+                        </div>
+                        <!-- Step 4 -->
+                        <div class="text-center group">
+                            <div
+                                class="w-20 h-20 mx-auto bg-[#050505] border border-[#D4AF37]/30 rounded-full flex items-center justify-center text-[#D4AF37] font-serif text-2xl mb-6 group-hover:bg-[#D4AF37] group-hover:text-black transition-colors duration-500 relative z-10 shadow-[0_0_20px_rgba(212,175,55,0.1)]">
+                                4</div>
+                            <h3 class="text-lg font-serif text-white mb-2">Akuisisi</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed">Penanganan legalitas, negosiasi, dan serah
+                                terima kunci yang aman.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION 5: FAQ (Tanya Jawab) -->
+        <section class="py-24 bg-[#080808] border-t border-white/5 section-reveal">
+            <div class="max-w-4xl mx-auto px-6 lg:px-12">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl lg:text-4xl font-serif mb-4">Pertanyaan <span
+                            class="italic text-[#D4AF37]">Umum</span></h2>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- FAQ 1 -->
+                    <div class="border border-white/10 bg-white/5 p-6 cursor-pointer faq-item group"
+                        onclick="toggleFaq(this)">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-serif text-lg text-white group-hover:text-[#D4AF37] transition-colors">
+                                Apakah tersedia opsi pembayaran kripto?</h3>
+                            <span
+                                class="text-[#D4AF37] text-xl transition-transform duration-300 transform rotate-0">sl</span>
+                        </div>
+                        <div class="faq-content h-0 overflow-hidden transition-all duration-300 opacity-0">
+                            <p class="text-gray-400 text-sm leading-relaxed mt-4">Ya, kami bermitra dengan lembaga
+                                keuangan terpercaya untuk memfasilitasi transaksi menggunakan aset kripto utama (BTC,
+                                ETH) sesuai dengan regulasi yang berlaku.</p>
+                        </div>
+                    </div>
+                    <!-- FAQ 2 -->
+                    <div class="border border-white/10 bg-white/5 p-6 cursor-pointer faq-item group"
+                        onclick="toggleFaq(this)">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-serif text-lg text-white group-hover:text-[#D4AF37] transition-colors">
+                                Bagaimana proses legalitas untuk warga asing (WNA)?</h3>
+                            <span
+                                class="text-[#D4AF37] text-xl transition-transform duration-300 transform rotate-0">+</span>
+                        </div>
+                        <div class="faq-content h-0 overflow-hidden transition-all duration-300 opacity-0">
+                            <p class="text-gray-400 text-sm leading-relaxed mt-4">Tim legal kami akan membantu Anda
+                                melalui skema Hak Pakai atau PMA (Penanaman Modal Asing) yang sepenuhnya sah dan aman
+                                sesuai hukum agraria Indonesia terbaru.</p>
+                        </div>
+                    </div>
+                    <!-- FAQ 3 -->
+                    <div class="border border-white/10 bg-white/5 p-6 cursor-pointer faq-item group"
+                        onclick="toggleFaq(this)">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-serif text-lg text-white group-hover:text-[#D4AF37] transition-colors">
+                                Apakah ada layanan manajemen properti?</h3>
+                            <span
+                                class="text-[#D4AF37] text-xl transition-transform duration-300 transform rotate-0">+</span>
+                        </div>
+                        <div class="faq-content h-0 overflow-hidden transition-all duration-300 opacity-0">
+                            <p class="text-gray-400 text-sm leading-relaxed mt-4">Tentu. Layanan Concierge kami mencakup
+                                pemeliharaan, keamanan, hingga penyewaan kembali (rental management) untuk memaksimalkan
+                                ROI properti Anda.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADDED SECTION 3: Newsletter / Market Insight -->
+        <section class="py-32 relative section-reveal">
+            <div
+                class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')] bg-cover bg-center opacity-10 grayscale z-[-1]">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/90 to-transparent z-[-1]"></div>
+
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <h2 class="text-4xl lg:text-5xl font-serif mb-6">Wawasan <span class="text-[#D4AF37]">Pasar</span></h2>
+                <p class="text-gray-300 mb-10 text-lg font-light leading-relaxed">
+                    Dapatkan analisis mendalam tentang tren properti mewah Indonesia dan peluang investasi *off-market*
+                    langsung ke inbox Anda. Bergabunglah dengan 5,000+ investor eksklusif.
+                </p>
+                <form class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
+                    <input type="email" placeholder="Alamat Email Anda"
+                        class="flex-grow p-4 bg-white/5 border border-white/20 text-white placeholder-gray-500 focus:border-[#D4AF37] outline-none backdrop-blur-sm transition-all">
+                    <button
+                        class="px-8 py-4 bg-[#D4AF37] text-black font-bold uppercase tracking-widest hover:bg-white transition-colors">
+                        Berlangganan
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= PAGE 2: PROPERTI (LISTINGS) ================= -->
+    <div id="properties" class="page-section">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 pb-20">
+            <!-- Header & Filter -->
+            <div class="mb-12 border-b border-white/10 pb-8">
+                <h2 class="text-4xl font-serif mb-6">Koleksi <span class="italic text-[#D4AF37]">Terbaru</span></h2>
+
+                <!-- Filter Bar -->
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="relative flex-grow">
+                        <input type="text" id="search-input" placeholder="Cari lokasi, nama properti..."
+                            class="w-full p-3 bg-white/5 border border-white/10 text-white focus:border-[#D4AF37] outline-none transition-colors">
+                        <svg class="w-5 h-5 text-gray-400 absolute right-3 top-3.5" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    <select id="type-filter"
+                        class="p-3 bg-white/5 border border-white/10 text-[#D4AF37] focus:border-[#D4AF37] outline-none w-full md:w-48 cursor-pointer">
+                        <option value="all" class="text-black">Semua Tipe</option>
+                        <option value="Rumah Tapak" class="text-black">Rumah Tapak</option>
+                        <option value="Apartemen" class="text-black">Apartemen</option>
+                        <option value="Villa" class="text-black">Villa</option>
+                    </select>
+                    <select id="price-filter"
+                        class="p-3 bg-white/5 border border-white/10 text-[#D4AF37] focus:border-[#D4AF37] outline-none w-full md:w-48 cursor-pointer">
+                        <option value="default" class="text-black">Urutkan Harga</option>
+                        <option value="highest" class="text-black">Harga (Tertinggi)</option>
+                        <option value="lowest" class="text-black">Harga (Terendah)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Property Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="property-grid">
+                <!-- Card 1 -->
+                <div class="group cursor-pointer property-card" data-title="The Grand Menteng"
+                    data-location="Menteng, Jakarta Pusat" data-type="Rumah Tapak" data-price="45000000000">
+                    <div class="relative aspect-[4/3] overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div
+                            class="absolute top-4 left-4 bg-black/70 backdrop-blur-md px-3 py-1 text-xs uppercase tracking-widest text-white border border-white/10">
+                            For Sale</div>
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black to-transparent">
+                            <div class="text-[#D4AF37] font-serif text-xl">IDR 45.000.000.000</div>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="text-xl font-serif text-white group-hover:text-[#D4AF37] transition-colors">The Grand
+                            Menteng</h3>
+                        <p class="text-gray-400 text-sm">Menteng, Jakarta Pusat</p>
+                        <div class="flex gap-4 text-xs text-gray-500 pt-2 border-t border-white/10 mt-3">
+                            <span>5 Kamar Tidur</span> • <span>6 Kamar Mandi</span> • <span>800m²</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group cursor-pointer property-card" data-title="Skyline Penthouse"
+                    data-location="SCBD, Jakarta Selatan" data-type="Apartemen" data-price="22500000000">
+                    <div class="relative aspect-[4/3] overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div
+                            class="absolute top-4 left-4 bg-black/70 backdrop-blur-md px-3 py-1 text-xs uppercase tracking-widest text-white border border-white/10">
+                            Exclusive</div>
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black to-transparent">
+                            <div class="text-[#D4AF37] font-serif text-xl">IDR 22.500.000.000</div>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="text-xl font-serif text-white group-hover:text-[#D4AF37] transition-colors">Skyline
+                            Penthouse</h3>
+                        <p class="text-gray-400 text-sm">SCBD, Jakarta Selatan</p>
+                        <div class="flex gap-4 text-xs text-gray-500 pt-2 border-t border-white/10 mt-3">
+                            <span>3 Kamar Tidur</span> • <span>3 Kamar Mandi</span> • <span>350m²</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group cursor-pointer property-card" data-title="Modern Tropical Villa"
+                    data-location="Canggu, Bali" data-type="Villa" data-price="12000000000">
+                    <div class="relative aspect-[4/3] overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div
+                            class="absolute top-4 left-4 bg-black/70 backdrop-blur-md px-3 py-1 text-xs uppercase tracking-widest text-white border border-white/10">
+                            Hot Deal</div>
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black to-transparent">
+                            <div class="text-[#D4AF37] font-serif text-xl">IDR 12.000.000.000</div>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="text-xl font-serif text-white group-hover:text-[#D4AF37] transition-colors">Modern
+                            Tropical Villa</h3>
+                        <p class="text-gray-400 text-sm">Canggu, Bali</p>
+                        <div class="flex gap-4 text-xs text-gray-500 pt-2 border-t border-white/10 mt-3">
+                            <span>4 Kamar Tidur</span> • <span>4 Kamar Mandi</span> • <span>500m²</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="group cursor-pointer property-card" data-title="Classic Heritage"
+                    data-location="Kebayoran Baru, Jakarta" data-type="Rumah Tapak" data-price="35000000000">
+                    <div class="relative aspect-[4/3] overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black to-transparent">
+                            <div class="text-[#D4AF37] font-serif text-xl">IDR 35.000.000.000</div>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="text-xl font-serif text-white group-hover:text-[#D4AF37] transition-colors">Classic
+                            Heritage</h3>
+                        <p class="text-gray-400 text-sm">Kebayoran Baru, Jakarta</p>
+                        <div class="flex gap-4 text-xs text-gray-500 pt-2 border-t border-white/10 mt-3">
+                            <span>6 Kamar Tidur</span> • <span>5 Kamar Mandi</span> • <span>900m²</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="group cursor-pointer property-card" data-title="Urban Loft"
+                    data-location="Kemang, Jakarta Selatan" data-type="Apartemen" data-price="18000000000">
+                    <div class="relative aspect-[4/3] overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div
+                            class="absolute top-4 left-4 bg-black/70 backdrop-blur-md px-3 py-1 text-xs uppercase tracking-widest text-white border border-white/10">
+                            New List</div>
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black to-transparent">
+                            <div class="text-[#D4AF37] font-serif text-xl">IDR 18.000.000.000</div>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="text-xl font-serif text-white group-hover:text-[#D4AF37] transition-colors">Urban
+                            Loft</h3>
+                        <p class="text-gray-400 text-sm">Kemang, Jakarta Selatan</p>
+                        <div class="flex gap-4 text-xs text-gray-500 pt-2 border-t border-white/10 mt-3">
+                            <span>3 Kamar Tidur</span> • <span>3 Kamar Mandi</span> • <span>280m²</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="group cursor-pointer property-card" data-title="Lakeside Manor"
+                    data-location="BSD City, Tangerang" data-type="Rumah Tapak" data-price="55000000000">
+                    <div class="relative aspect-[4/3] overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black to-transparent">
+                            <div class="text-[#D4AF37] font-serif text-xl">IDR 55.000.000.000</div>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="text-xl font-serif text-white group-hover:text-[#D4AF37] transition-colors">Lakeside
+                            Manor</h3>
+                        <p class="text-gray-400 text-sm">BSD City, Tangerang</p>
+                        <div class="flex gap-4 text-xs text-gray-500 pt-2 border-t border-white/10 mt-3">
+                            <span>6 Kamar Tidur</span> • <span>7 Kamar Mandi</span> • <span>1200m²</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 3: KONTAK (CONTACT) ================= -->
+    <div id="contact" class="page-section">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 pb-20">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Info -->
+                <div class="space-y-8">
+                    <div>
+                        <span class="text-[#D4AF37] uppercase tracking-widest text-sm mb-2 block">Konsultasi
+                            Privat</span>
+                        <h2 class="text-4xl lg:text-5xl font-serif">Mulai Perjalanan<br>Properti Anda</h2>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">
+                        Silakan hubungi kami untuk menjadwalkan kunjungan privat atau mendiskusikan kebutuhan investasi
+                        properti Anda. Tim kami siap melayani dengan standar tertinggi.
+                    </p>
+
+                    <div class="space-y-6 pt-6">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-[#D4AF37]">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-500 uppercase tracking-wider">Telepon</div>
+                                <div class="text-white font-serif text-lg">+62 21 5790 1234</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-[#D4AF37]">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-500 uppercase tracking-wider">Email</div>
+                                <div class="text-white font-serif text-lg">private@lumina.estates</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-[#D4AF37]">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                    </path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-500 uppercase tracking-wider">Kantor Pusat</div>
+                                <div class="text-white font-serif text-lg">Sudirman Central Business District</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="glass-panel p-8 lg:p-10">
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-xs text-[#D4AF37] uppercase tracking-wider">Nama Depan</label>
+                                <input type="text" class="w-full p-3 luxury-input">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs text-[#D4AF37] uppercase tracking-wider">Nama Belakang</label>
+                                <input type="text" class="w-full p-3 luxury-input">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs text-[#D4AF37] uppercase tracking-wider">Email</label>
+                            <input type="email" class="w-full p-3 luxury-input">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs text-[#D4AF37] uppercase tracking-wider">Minat Properti</label>
+                            <select class="w-full p-3 luxury-input bg-transparent">
+                                <option class="text-black">Beli Properti</option>
+                                <option class="text-black">Jual Properti</option>
+                                <option class="text-black">Konsultasi Investasi</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs text-[#D4AF37] uppercase tracking-wider">Pesan</label>
+                            <textarea rows="4" class="w-full p-3 luxury-input"></textarea>
+                        </div>
+                        <button type="button"
+                            class="w-full py-4 bg-[#D4AF37] text-black font-bold uppercase tracking-widest hover:bg-[#F3E5AB] transition-colors">
+                            Kirim Pesan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-[#020202] py-12 px-6 lg:px-12 mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <span class="text-lg font-serif tracking-widest text-white uppercase">Lumina<span
+                        class="text-[#D4AF37]">.</span></span>
+            </div>
+            <div class="flex gap-8 text-xs text-gray-500 uppercase tracking-widest">
+                <a href="#" class="hover:text-[#D4AF37] transition-colors">Instagram</a>
+                <a href="#" class="hover:text-[#D4AF37] transition-colors">LinkedIn</a>
+                <a href="#" class="hover:text-[#D4AF37] transition-colors">Facebook</a>
+            </div>
+            <div class="text-xs text-gray-600">
+                &copy; 2024 Lumina Estates. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
